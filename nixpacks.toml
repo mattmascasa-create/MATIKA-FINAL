@@ -1,0 +1,18 @@
+[phases.setup]
+nixPkgs = ["python311", "nodejs_20", "pnpm"]
+
+[phases.install]
+cmds = [
+    "cd backend/matika-backend && pip install -r requirements.txt",
+    "cd frontend/matika-frontend && pnpm install"
+]
+
+[phases.build]
+cmds = [
+    "cd frontend/matika-frontend && pnpm run build",
+    "cp -r frontend/matika-frontend/dist/* backend/matika-backend/src/static/"
+]
+
+[start]
+cmd = "cd backend/matika-backend && python src/main.py"
+
